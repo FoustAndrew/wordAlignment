@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import { DragSource } from 'react-dnd';
 import { WordLexiconDetails, lexiconHelpers } from 'tc-ui-toolkit';
 import { Token } from 'wordmap-lexer';
+import Menu from '@material-ui/core/Menu';
+import MenuItem from '@material-ui/core/MenuItem';
 import * as types from './WordCard/Types';
 // components
 import Word from './WordCard';
@@ -30,9 +32,13 @@ class PrimaryToken extends Component {
     this._handleClick = this._handleClick.bind(this);
     this._handleOut = this._handleOut.bind(this);
     this._handleOver = this._handleOver.bind(this);
+    this._handleContextMenu = this._handleContextMenu.bind(this);
+    this._handleCloseMenu = this._handleCloseMenu.bind(this);
+    this._handleClearAlignment = this._handleClearAlignment.bind(this);
     this.state = {
       hover: false,
       anchorEl: null,
+      menuAnchor: null,
     };
   }
 
@@ -58,6 +64,41 @@ class PrimaryToken extends Component {
     });
   }
 
+  /**
+   * Handles right-click to show context menu
+   * @param e - the context menu event
+   * @private
+   */
+  _handleContextMenu(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    const { targetNgram } = this.props;
+    // Only show menu if there are target tokens to clear
+    if (targetNgram && targetNgram.length > 0) {
+      this.setState({ menuAnchor: e.currentTarget });
+    }
+  }
+
+  /**
+   * Closes the context menu
+   * @private
+   */
+  _handleCloseMenu() {
+    this.setState({ menuAnchor: null });
+  }
+
+  /**
+   * Handles clearing all alignments for this token
+   * @private
+   */
+  _handleClearAlignment() {
+    const { alignmentIndex, targetNgram, onClearAlignmentTargets } = this.props;
+    if (onClearAlignmentTargets && targetNgram && targetNgram.length > 0) {
+      onClearAlignmentTargets(alignmentIndex, targetNgram);
+    }
+    this._handleCloseMenu();
+  }
+
   render() {
     const {
       token,
@@ -69,10 +110,13 @@ class PrimaryToken extends Component {
       isDragging,
       dragPreview,
       connectDragSource,
+      targetNgram,
+      translate,
     } = this.props;
-    const { hover } = this.state;
+    const { hover, menuAnchor } = this.state;
 
     const disabled = (isDragging || hover) && !canDrag;
+    const hasAlignedTokens = targetNgram && targetNgram.length > 0;
     const word = dragPreview(
       <div>
         <Word
@@ -90,9 +134,21 @@ class PrimaryToken extends Component {
     return connectDragSource(
       <div style={{ flex: 1, position: 'relative' }}
         onClick={this._handleClick}
+        onContextMenu={this._handleContextMenu}
         onMouseOver={this._handleOver}
         onMouseOut={this._handleOut}>
         {word}
+        {hasAlignedTokens && (
+          <Menu
+            anchorEl={menuAnchor}
+            open={Boolean(menuAnchor)}
+            onClose={this._handleCloseMenu}
+          >
+            <MenuItem onClick={this._handleClearAlignment}>
+              {translate ? translate('clear_alignment') : 'Clear Alignment'} ({targetNgram.length})
+            </MenuItem>
+          </Menu>
+        )}
       </div>
     );
   }
@@ -128,6 +184,8 @@ PrimaryToken.propTypes = {
   canDrag: PropTypes.bool,
   token: PropTypes.instanceOf(Token),
   alignmentIndex: PropTypes.number.isRequired,
+  targetNgram: PropTypes.array,
+  onClearAlignmentTargets: PropTypes.func,
   style: PropTypes.object,
   lexicons: PropTypes.object.isRequired,
   dragPreview: PropTypes.func.isRequired,

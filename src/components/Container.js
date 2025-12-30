@@ -207,6 +207,7 @@ export class Container extends Component {
     this.getHasRenderedSuggestions = this.getHasRenderedSuggestions.bind(this)
     this.handleAlignTargetToken = this.handleAlignTargetToken.bind(this);
     this.handleUnalignTargetToken = this.handleUnalignTargetToken.bind(this);
+    this.handleClearAlignmentTargets = this.handleClearAlignmentTargets.bind(this);
     this.handleAlignPrimaryToken = this.handleAlignPrimaryToken.bind(this);
     this.handleRefreshSuggestions = this.handleRefreshSuggestions.bind(this);
     this.handleAcceptSuggestions = this.handleAcceptSuggestions.bind(this);
@@ -514,6 +515,23 @@ export class Container extends Component {
       unalignTargetToken,
     } = this.props;
     unalignTargetToken(chapter, verse, prevAlignmentIndex, token);
+    this.handleToggleComplete(null, false);
+  }
+
+  /**
+   * Handles clearing all target tokens from a specific alignment
+   * @param {number} alignmentIndex - the index of the alignment to clear
+   * @param {Array} targetTokens - the target tokens to remove
+   */
+  handleClearAlignmentTargets(alignmentIndex, targetTokens) {
+    const {
+      contextId: { reference: { chapter, verse } },
+      unalignTargetToken,
+    } = this.props;
+    // Remove each target token from this alignment
+    targetTokens.forEach(token => {
+      unalignTargetToken(chapter, verse, alignmentIndex, token);
+    });
     this.handleToggleComplete(null, false);
   }
 
@@ -915,6 +933,7 @@ export class Container extends Component {
                   onDropSourceToken={this.handleAlignPrimaryToken}
                   onCancelSuggestion={this.handleRemoveSuggestion}
                   onAcceptTokenSuggestion={this.handleAcceptTokenSuggestion}
+                  onClearAlignmentTargets={this.handleClearAlignmentTargets}
                   contextId={contextId}
                   isHebrew={isHebrew}
                   verseState={verseState}

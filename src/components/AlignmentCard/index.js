@@ -123,6 +123,7 @@ class DroppableAlignmentCard extends Component {
       loadLexiconEntry,
       fontSize,
       targetLanguageFontClassName,
+      onClearAlignmentTargets,
     } = this.props;
     const acceptsTop = canDrop && dragItemType === types.PRIMARY_WORD;
     const acceptsBottom = canDrop && dragItemType === types.SECONDARY_WORD;
@@ -145,6 +146,8 @@ class DroppableAlignmentCard extends Component {
         direction={sourceDirection}
         alignmentLength={sourceNgram.length}
         alignmentIndex={alignmentIndex}
+        targetNgram={targetNgram}
+        onClearAlignmentTargets={onClearAlignmentTargets}
         showPopover={showPopover}
         getLexiconData={getLexiconData}
         loadLexiconEntry={loadLexiconEntry}
@@ -185,6 +188,7 @@ DroppableAlignmentCard.propTypes = {
   fontSize: PropTypes.number,
   onCancelTokenSuggestion: PropTypes.func,
   onAcceptTokenSuggestion: PropTypes.func,
+  onClearAlignmentTargets: PropTypes.func,
   translate: PropTypes.func.isRequired,
   placeholderPosition: PropTypes.string,
   sourceStyle: PropTypes.object.isRequired,

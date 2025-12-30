@@ -39,6 +39,7 @@ class AlignmentGrid extends Component {
       sourceDirection,
       targetDirection,
       onAcceptTokenSuggestion,
+      onClearAlignmentTargets,
       sourceStyle,
       alignments,
       contextId,
@@ -86,6 +87,7 @@ class AlignmentGrid extends Component {
                 targetDirection={targetDirection}
                 onCancelTokenSuggestion={onCancelSuggestion}
                 onAcceptTokenSuggestion={onAcceptTokenSuggestion}
+                onClearAlignmentTargets={onClearAlignmentTargets}
                 alignmentIndex={alignment.index}
                 isSuggestion={alignment.isSuggestion}
                 targetNgram={alignment.targetNgram}
@@ -151,6 +153,7 @@ AlignmentGrid.propTypes = {
   onDropSourceToken: PropTypes.func.isRequired,
   onCancelSuggestion: PropTypes.func.isRequired,
   onAcceptTokenSuggestion: PropTypes.func.isRequired,
+  onClearAlignmentTargets: PropTypes.func,
   sourceStyle: PropTypes.object.isRequired,
   alignments: PropTypes.array.isRequired,
   contextId: PropTypes.object,

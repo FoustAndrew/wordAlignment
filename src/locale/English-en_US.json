@@ -2,6 +2,7 @@
   "cannot_drag_middle": "Cannot un-merge a middle word",
   "loading_alignments": "Loading alignment data",
   "align_title": "Align",
+  "clear_alignment": "Clear Alignment",
   "lemma": "Lemma:",
   "morphology": "Morphology:",
   "strongs": "Strongs:",
