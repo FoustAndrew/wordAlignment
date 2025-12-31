@@ -11,7 +11,7 @@ import * as GogsApiHelpers from './GogsApiHelpers';
  * @TODO: Refactor using https://github.com/nodegit/nodegit
  **/
 export default function GitApi(directory) {
-  var git = simpleGit(directory);
+  const git = simpleGit(directory);
 
   return {
     /**
@@ -46,7 +46,7 @@ export default function GitApi(directory) {
      * @param {function} callback - A callback to be run on complete.
      */
     commit: function (user, message, callback) {
-      var name, username, email;
+      let name, username, email;
 
       if (user) {
         name = user.full_name;
@@ -106,7 +106,7 @@ export default function GitApi(directory) {
      * @param {function} callback - A callback to be run on complete.
      */
     update: function (remoteRepo, branch, first, callback) {
-      var _this = this;
+      const _this = this;
 
       if (first) {
         this.push(remoteRepo, branch, function (err) {
@@ -132,7 +132,7 @@ export default function GitApi(directory) {
      * @param {function} callback - A callback to be run on complete.
      */
     save: function (user, message, path, callback) {
-      var _this = this;
+      const _this = this;
       _this.init();
       _this.add(path, function (err) {
         if (err) {

@@ -258,7 +258,7 @@ export class Container extends Component {
     this.setState( { resetWordList: true });
   }
 
-  UNSAFE_componentWillMount() {
+  componentDidMount() {
     // current panes persisted in the scripture pane settings.
     const {
       setToolSettings,
@@ -266,9 +266,7 @@ export class Container extends Component {
       resourcesReducer: { bibles },
     } = this.props;
     const { ScripturePane } = settingsReducer.toolsSettings || {};
-    const currentPaneSettings = ScripturePane &&
-    ScripturePane.currentPaneSettings ?
-      ScripturePane.currentPaneSettings : [];
+    const currentPaneSettings = ScripturePane?.currentPaneSettings || [];
 
     sortPanesSettings(currentPaneSettings, setToolSettings, bibles);
 
@@ -280,6 +278,7 @@ export class Container extends Component {
     const {
       verseIsAligned,
       verseIsComplete,
+      contextId,
     } = this.props;
 
     const {
@@ -287,13 +286,23 @@ export class Container extends Component {
       resetWordList,
     } = this.state;
 
-    if (!Container.contextDidChange(this.props, prevProps)) {
+    // Handle context changes (replaces UNSAFE_componentWillReceiveProps)
+    if (contextId && Container.contextDidChange(this.props, prevProps)) {
+      // scroll alignments to top when context changes
+      const page = document.getElementById('AlignmentGrid');
+      if (page) {
+        page.scrollTop = 0;
+      }
+
+      this.runMAP(this.props).catch(() => {
+      });
+      this.disableAutoComplete();
+      this.setState({ autoOpenExpandedScripturePane: 0 });
+    } else if (!Container.contextDidChange(this.props, prevProps)) {
       // auto complete the verse
       if (verseIsAligned && canAutoComplete && !verseIsComplete) {
         this.handleToggleComplete(null, true);
       }
-    } else {
-      this.setState({ autoOpenExpandedScripturePane: 0 });
     }
 
     if (resetWordList) {
@@ -316,20 +325,6 @@ export class Container extends Component {
     return !isEqual(prevProps.contextId, nextProps.contextId);
   }
 
-  UNSAFE_componentWillReceiveProps(nextProps) {
-    if (nextProps.contextId && Container.contextDidChange(nextProps, this.props)) {
-      // scroll alignments to top when context changes
-      let page = document.getElementById('AlignmentGrid');
-
-      if (page) {
-        page.scrollTop = 0;
-      }
-
-      this.runMAP(nextProps).catch(() => {
-      });
-      this.disableAutoComplete();
-    }
-  }
 
   runMAP(props) {
     const {

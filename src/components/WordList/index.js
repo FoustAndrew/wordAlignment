@@ -43,16 +43,6 @@ class DroppableWordList extends React.Component {
     }
   }
 
-  componentWillReceiveProps(nextProps) {
-    let wordList = document.getElementById('wordList');
-
-    if (!wordList) {
-      wordList = this.props.wordList;
-    }
-    this.setScrollState(wordList, nextProps);
-    this.resetSelectedWordsState(nextProps);
-  }
-
   componentDidMount() {
     window.addEventListener('keydown', this.onEscapeKeyPressed);
   }
@@ -61,19 +51,33 @@ class DroppableWordList extends React.Component {
     window.removeEventListener('keydown', this.onEscapeKeyPressed);
   }
 
+  componentDidUpdate(prevProps) {
+    const wordList = document.getElementById('wordList') || this.props.wordList;
+    
+    // Handle scroll state and selections from previous props comparison
+    if (this.props.chapter !== prevProps.chapter || this.props.verse !== prevProps.verse) {
+      if (wordList) {
+        wordList.scrollTop = 0;
+      }
+      this.setState({ wordListScrollTop: null });
+      this.clearWordSelections();
+    } else if (!this.props.isOver && prevProps.isOver) {
+      this.setState({ wordListScrollTop: wordList?.scrollTop || null });
+    }
+    
+    // Reset selections if reset flag changed
+    if (this.props.reset && !prevProps.reset) {
+      this.clearWordSelections();
+    }
+    
+    // Restore scroll position
+    this.setWordListScroll(wordList);
+  }
+
   onEscapeKeyPressed(event) {
     if (event.key === 'Escape' || event.keyCode === 27) {
       this.clearWordSelections();
     }
-  }
-
-  componentDidUpdate() {
-    let wordList = document.getElementById('wordList');
-
-    if (!wordList) {
-      wordList = this.props.wordList;
-    }
-    this.setWordListScroll(wordList);
   }
 
   /**
@@ -94,7 +98,7 @@ class DroppableWordList extends React.Component {
 
       // if we are to select words between also
       if (selectToCurrentToken && _selectedPositions?.length) {
-        var tokenPos = token.tokenPos;
+        const tokenPos = token.tokenPos;
         let firstSelection = tokenPos;
         const _positions = _selectedPositions.toSorted();
 
