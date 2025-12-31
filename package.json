@@ -82,7 +82,7 @@
     "redux-mock-store": "^1.5.4",
     "redux-thunk": "^3.1.0",
     "tc-electron-env": "0.10.0",
-    "tc-source-content-updater": "github:FoustAndrew/tc-source-content-updater#feature/node-22-support"
+    "tc-source-content-updater": "^1.4.34"
   },
   "dependencies": {
     "bible-reference-range": "^1.1.1",
@@ -106,6 +106,7 @@
     "simple-git": "^3.25.0",
     "tc-tool": "^4.1.0",
     "tc-ui-toolkit": "^6.2.10",
+    "tsv-groupdata-parser": "^1.1.0",
     "usfm-js": "^3.4.3",
     "word-aligner": "^1.0.3",
     "wordmap": "^0.8.2",

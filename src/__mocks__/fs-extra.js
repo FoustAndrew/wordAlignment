@@ -1,7 +1,7 @@
 'use strict';
 import path from 'path-extra';
 import _ from "lodash";
-const fsActual = require.requireActual('fs-extra'); // for copying test files into mock
+const fsActual = jest.requireActual('fs-extra'); // for copying test files into mock
 const fs = jest.genMockFromModule('fs-extra');
 let mockFS = Object.create(null);
 
