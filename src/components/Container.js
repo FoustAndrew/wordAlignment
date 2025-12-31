@@ -204,7 +204,7 @@ export class Container extends Component {
     this.updatePredictions = this.updatePredictions.bind(this);
     this.runMAP = this.runMAP.bind(this);
     this.initMAP = this.initMAP.bind(this);
-    this.getHasRenderedSuggestions = this.getHasRenderedSuggestions.bind(this)
+    this.getHasRenderedSuggestions = this.getHasRenderedSuggestions.bind(this);
     this.handleAlignTargetToken = this.handleAlignTargetToken.bind(this);
     this.handleUnalignTargetToken = this.handleUnalignTargetToken.bind(this);
     this.handleAlignPrimaryToken = this.handleAlignPrimaryToken.bind(this);
@@ -214,7 +214,7 @@ export class Container extends Component {
     this.handleClearAlignments =   this.handleClearAlignments.bind(this);
     this.handleRemoveSuggestion = this.handleRemoveSuggestion.bind(this);
     this.handleToggleComplete = this.handleToggleComplete.bind(this);
-    this.showExpandedScripturePane = this.showExpandedScripturePane.bind(this)
+    this.showExpandedScripturePane = this.showExpandedScripturePane.bind(this);
     this.enableAutoComplete = this.enableAutoComplete.bind(this);
     this.disableAutoComplete = this.disableAutoComplete.bind(this);
     this.handleAcceptTokenSuggestion = this.handleAcceptTokenSuggestion.bind(
@@ -588,7 +588,7 @@ export class Container extends Component {
     const {
       hasRenderedSuggestions
     } = this.props;
-    return !!hasRenderedSuggestions
+    return !!hasRenderedSuggestions;
   }
 
   handleClearAlignments() {
@@ -598,7 +598,7 @@ export class Container extends Component {
       contextId: { reference: { chapter, verse } },
     } = this.props;
     clearAlignmentSuggestions(chapter, verse);
-    clearAllAlignments(chapter, verse)
+    clearAllAlignments(chapter, verse);
     this.handleResetWordList();
   }
 
@@ -799,47 +799,47 @@ export class Container extends Component {
     const handlers = {
       REFRESH: (e) => {
         // console.log('F - Refresh action triggered')
-        this.handleRefreshSuggestions()
-        e.stopPropagation()
+        this.handleRefreshSuggestions();
+        e.stopPropagation();
       },
       ACCEPT: (e) => {
         // console.log('E - Accept action triggered')
         if (this.getHasRenderedSuggestions()) {
-          this.handleAcceptSuggestions()
+          this.handleAcceptSuggestions();
         } else {
           // console.log('No suggestions')
         }
-        e.stopPropagation()
+        e.stopPropagation();
       },
       REJECT: (e) => {
         // console.log('J - Reject action triggered')
         if (this.getHasRenderedSuggestions()) {
-          this.handleRejectSuggestions()
+          this.handleRejectSuggestions();
         } else {
           // console.log('No suggestions')
         }
-        e.stopPropagation()
+        e.stopPropagation();
       },
       CLEAR: (e) => {
         // console.log('K - Clear action triggered')
-        this.handleClearAlignments()
-        e.stopPropagation()
+        this.handleClearAlignments();
+        e.stopPropagation();
       },
       COMPLETE: (e) => {
         // console.log('T - Complete action triggered')
-        this.handleToggleComplete(null, false, true) // toggle complete
-        e.stopPropagation()
+        this.handleToggleComplete(null, false, true); // toggle complete
+        e.stopPropagation();
       },
       NEXT: (e) => {
         // console.log('N - Next action triggered, contextId', contextId)
         const { changeToNextContextId } = this.props;
-        changeToNextContextId()
-        e.stopPropagation()
+        changeToNextContextId();
+        e.stopPropagation();
       },
       EXPAND: (e) => {
-        console.log('W - Expand Scripture Pane action triggered, contextId', contextId)
+        console.log('W - Expand Scripture Pane action triggered, contextId', contextId);
         this.showExpandedScripturePane();
-        e.stopPropagation()
+        e.stopPropagation();
       }
     };
 

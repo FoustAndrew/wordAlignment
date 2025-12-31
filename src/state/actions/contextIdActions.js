@@ -146,11 +146,11 @@ function firstContextId(state) {
  */
 export const changeToNextContextId = (projectSaveLocation, userData, gatewayLanguageCode, tc) => (dispatch, getState) => {
   const state = getState();
-  const contextId = getNextContextId(state)
+  const contextId = getNextContextId(state);
   if (contextId) {
     dispatch(changeCurrentContextId(contextId, projectSaveLocation, userData, gatewayLanguageCode, tc));
   }
-}
+};
 
 /**
  * Sorts an array of chapter strings based on specific rules. Chapters with the prefix "chapter_" followed by a number
@@ -188,8 +188,8 @@ function sortChapters(chapters) {
  * @return {object} New state for contextId reducer.
  */
 function getNextContextId(state) {
-  const currentContextId = getContextId(state) || {}
-  let foundMatch = false
+  const currentContextId = getContextId(state) || {};
+  let foundMatch = false;
   const groupsIndex = getGroupsIndex(state);
   const groupsData = getGroupsData(state);
   let chapters = Object.keys(groupsData);
@@ -198,17 +198,17 @@ function getNextContextId(state) {
 
   if (!groupsIndexEmpty && !groupsDataEmpty) {
 
-    chapters = sortChapters(chapters)
+    chapters = sortChapters(chapters);
     for (const groupId of chapters) {
       let groupItems = groupsData[groupId] || [];
 
       for (const item of groupItems) {
         if (foundMatch) { // if previous item was a match, then this item is the next
-          return item.contextId
+          return item.contextId;
         }
 
         if (isEqual(item.contextId, currentContextId)) {
-          foundMatch = true
+          foundMatch = true;
         }
       }
     }

@@ -1,4 +1,5 @@
 {
+  "root": true,
   "extends": ["eslint:recommended", "plugin:react/recommended"],
   "plugins": [
     "react",
@@ -8,12 +9,16 @@
     "react": {
       "createClass": "createReactClass",
       "pragma": "React",
-      "version": "15.0"
+      "version": "detect"
     }
   },
   "rules": {
     "react/display-name": "off",
+    "react/prop-types": "warn",
+    "react/no-deprecated": "warn",
     "no-undef": "warn",
+    "no-prototype-builtins": "warn",
+    "no-inner-declarations": "warn",
     "react/jsx-uses-react": "error",
     "react/jsx-uses-vars": "error",
     "react/no-unescaped-entities": "warn",
@@ -22,12 +27,14 @@
     "no-console": "off",
     "no-async-promise-executor":"off"
   },
-  "parser": "babel-eslint",
+  "parser": "@babel/eslint-parser",
   "parserOptions": {
+    "requireConfigFile": true,
     "ecmaFeatures": {
-      "jsx": true,
-      "modules": true
-    }
+      "jsx": true
+    },
+    "ecmaVersion": 2020,
+    "sourceType": "module"
   },
   "env": {
     "browser": true,

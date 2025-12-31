@@ -575,13 +575,13 @@ export default class Api extends ToolApi {
       try {
         targetVerseText = removeUsfmMarkers(targetBook[chapter][verse]);
       } catch {
-        console.warn(`wordAlignment.API - error reading ${chapter}:${verse} from target book`)
+        console.warn(`wordAlignment.API - error reading ${chapter}:${verse} from target book`);
       }
 
       try {
         sourceVerse = sourceBook[chapter][verse];
       } catch {
-        console.warn(`wordAlignment.API - error reading ${chapter}:${verse} from source book`)
+        console.warn(`wordAlignment.API - error reading ${chapter}:${verse} from source book`);
       }
 
       if (targetVerseText) {
@@ -774,7 +774,7 @@ export default class Api extends ToolApi {
 
     const currentFinished = itemState[FINISHED_KEY];
     if (toggle) {
-      finished = !currentFinished
+      finished = !currentFinished;
     }
 
     if (!itemState || currentFinished !== finished) { // see if needs to be updated

@@ -95,20 +95,20 @@ class DroppableWordList extends React.Component {
       // if we are to select words between also
       if (selectToCurrentToken && _selectedPositions?.length) {
         var tokenPos = token.tokenPos;
-        let firstSelection = tokenPos
+        let firstSelection = tokenPos;
         const _positions = _selectedPositions.toSorted();
 
         // find first selection
         for (const position of _positions) {
           if (position < firstSelection) {
-            firstSelection = position
-            break
+            firstSelection = position;
+            break;
           }
         }
 
         if (firstSelection < tokenPos && this.props.words?.length) { // if there was a first selection, then select from that item up to token
           for (const word of this.props.words) { // search through the word list
-            const position = word.tokenPos
+            const position = word.tokenPos;
             if ( position > firstSelection && position < tokenPos && !word.disabled ) {
               const pos = _selectedPositions.indexOf(position);
               if (pos < 0) {
