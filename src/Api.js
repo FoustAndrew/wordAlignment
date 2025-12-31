@@ -1,3 +1,12 @@
+/**
+ * Word Alignment API - Kingdom TranslationCore
+ * 
+ * "The entrance of thy words giveth light; it giveth understanding unto the simple."
+ * - Psalm 119:130 (KJV)
+ * 
+ * This API provides the interface for word alignment operations,
+ * serving the mission of accurate Bible translation worldwide.
+ */
 import {
   getActiveLanguage,
   setActiveLocale,

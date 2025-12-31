@@ -1,3 +1,11 @@
+/**
+ * Word Alignment Actions - Kingdom TranslationCore
+ * 
+ * "Let the words of my mouth, and the meditation of my heart, be acceptable in thy sight,
+ * O LORD, my strength, and my redeemer." - Psalm 19:14 (KJV)
+ * 
+ * Redux actions for managing word alignment state.
+ */
 import Lexer from 'wordmap-lexer';
 import {verseHelpers} from 'tc-ui-toolkit';
 import {migrateChapterAlignments} from '../../utils/migrations';

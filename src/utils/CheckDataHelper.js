@@ -1,3 +1,11 @@
+/**
+ * Check Data Helper - Kingdom TranslationCore
+ * 
+ * "The fear of the LORD is the beginning of wisdom: and the knowledge of the holy is understanding."
+ * - Proverbs 9:10 (KJV)
+ * 
+ * Provides wisdom in data validation and integrity checking.
+ */
 import fs from 'fs-extra';
 import path from 'path-extra';
 import generateTimestamp from '../utils/generateTimestamp';

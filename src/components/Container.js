@@ -1,3 +1,14 @@
+/**
+ * Word Alignment Container - Kingdom TranslationCore
+ * 
+ * "For the word of God is quick, and powerful, and sharper than any twoedged sword,
+ * piercing even to the dividing asunder of soul and spirit, and of the joints and marrow,
+ * and is a discerner of the thoughts and intents of the heart." - Hebrews 4:12 (KJV)
+ * 
+ * This tool serves the body of Christ by enabling accurate word-level alignment
+ * between target language translations and original biblical languages.
+ * All glory to God!
+ */
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { DragDropContext } from 'react-dnd';
